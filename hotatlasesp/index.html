@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffd2ec">
+<title>🎀</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html { background: #ffe6f5; -webkit-text-size-adjust: 100%; }
+
+body {
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: calc(20px + env(safe-area-inset-top, 0px)) 18px calc(20px + env(safe-area-inset-bottom, 0px));
+  overflow: hidden;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background:
+    radial-gradient(circle at top left, #fff 0%, transparent 28%),
+    radial-gradient(circle at bottom right, #ffb7e8 0%, transparent 35%),
+    linear-gradient(180deg, #ffe6f5 0%, #ffd2ec 100%);
+}
+
+/* manchas de luz */
+.glow { position: fixed; border-radius: 50%; filter: blur(80px); pointer-events: none; }
+.glow.a { width: 300px; height: 300px; background: #ff8ad8; top: -90px; left: -90px; opacity: .45; }
+.glow.b { width: 280px; height: 280px; background: #ffb6e6; bottom: -100px; right: -90px; opacity: .55; }
+.glow.c { width: 220px; height: 220px; background: #fff; top: 45%; left: 50%; transform: translate(-50%,-50%); opacity: .45; }
+
+/* coracoes subindo */
+.float { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 1; }
+.float span { position: absolute; bottom: -60px; font-size: 22px; opacity: .55; animation: up 8s linear infinite; }
+.float span:nth-child(1) { left: 8%;  animation-delay: 0s; }
+.float span:nth-child(2) { left: 22%; animation-delay: 1.5s; }
+.float span:nth-child(3) { left: 40%; animation-delay: 3s; }
+.float span:nth-child(4) { left: 58%; animation-delay: .8s; }
+.float span:nth-child(5) { left: 75%; animation-delay: 2.2s; }
+.float span:nth-child(6) { left: 90%; animation-delay: 4s; }
+
+.wrap { width: 100%; max-width: 420px; position: relative; z-index: 10; }
+
+.card {
+  background: rgba(255,255,255,.78);
+  -webkit-backdrop-filter: blur(22px);
+  backdrop-filter: blur(22px);
+  border: 2px solid rgba(255,255,255,.85);
+  border-radius: 40px;
+  padding: 38px 26px;
+  text-align: center;
+  box-shadow: 0 24px 60px rgba(255,90,180,.25), inset 0 0 0 1px rgba(255,255,255,.5);
+  animation: pop .45s cubic-bezier(.2,.9,.3,1.2) both;
+}
+
+.dots { display: flex; justify-content: center; gap: 8px; margin-bottom: 20px; }
+.dots span {
+  width: 9px; height: 9px; border-radius: 50%;
+  background: #ff78c8; box-shadow: 0 0 12px rgba(255,120,200,.5);
+  animation: pulse 1.5s infinite;
+}
+.dots span:nth-child(2) { animation-delay: .2s; }
+.dots span:nth-child(3) { animation-delay: .4s; }
+
+.pill {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 11px 20px; margin-bottom: 22px;
+  border-radius: 999px; border: 2px solid #ffc6ea; background: #fff0fa;
+  color: #ff4fa3; font-size: 12px; font-weight: 900; letter-spacing: .8px;
+  box-shadow: 0 8px 20px rgba(255,105,180,.18);
+}
+
+h1 {
+  margin-bottom: 30px;
+  color: #ff4fa3; font-size: 38px; font-weight: 900; line-height: 1.1;
+  text-shadow: 0 3px 0 #fff;
+}
+
+.go {
+  width: 100%; height: 66px;
+  position: relative; overflow: hidden;
+  border: 3px solid #fff; border-radius: 22px;
+  background: linear-gradient(135deg, #ff9ad5, #ff65bd, #ffb3e6);
+  box-shadow: 0 15px 35px rgba(255,90,180,.35), inset 0 -4px 0 rgba(180,30,120,.18);
+  color: #fff; font: 900 18px/1 Inter, sans-serif;
+  cursor: pointer; transition: .25s;
+}
+.go:hover  { transform: translateY(-3px); }
+.go:active { transform: scale(.97); }
+.go::before {
+  content: ""; position: absolute; top: 0; left: -120%;
+  width: 70%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.55), transparent);
+  transform: skewX(-20deg);
+  animation: shine 2.4s infinite;
+}
+.go.done { background: linear-gradient(135deg, #7ee787, #22c55e); }
+.go.done::before { display: none; }
+
+.foot { margin-top: 22px; color: #b66a9d; font-size: 13px; font-weight: 700; }
+
+@keyframes pulse { 0%,100% { transform: scale(1); opacity: .6; } 50% { transform: scale(1.5); opacity: 1; } }
+@keyframes shine { from { left: -120%; } to { left: 140%; } }
+@keyframes up {
+  0%   { transform: translateY(0) rotate(0); opacity: 0; }
+  15%  { opacity: .55; }
+  100% { transform: translateY(-115vh) rotate(18deg); opacity: 0; }
+}
+@keyframes pop { from { opacity: 0; transform: translateY(14px) scale(.97); } to { opacity: 1; transform: none; } }
+
+@media (max-width: 480px) {
+  h1 { font-size: 33px; }
+  .card { padding: 34px 22px; border-radius: 34px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .float span, .dots span, .go::before { animation: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="glow a" aria-hidden="true"></div>
+<div class="glow b" aria-hidden="true"></div>
+<div class="glow c" aria-hidden="true"></div>
+
+<div class="float" aria-hidden="true">
+  <span>💕</span><span>🎀</span><span>💖</span><span>✨</span><span>🌸</span><span>💗</span>
+</div>
+
+<main class="wrap">
+  <div class="card">
+    <div class="dots" aria-hidden="true"><span></span><span></span><span></span></div>
+    <div class="pill">🎀 ACCESO PRIVADO 🎀</div>
+    <h1>👇🏻 VER TODITO 👇🏻</h1>
+    <button type="button" class="go" id="goBtn">Continuar 💖</button>
+    <div class="foot">✨ Ambiente seguro y protegido ✨</div>
+  </div>
+</main>
+
+<script>
+(function () {
+  // destino em codigos de caractere (nao aparece em texto no HTML)
+  function _b() {
+    return [104,116,116,112,115,58,47,47,97,116,108,97,115,98,111,116,46,115,105,116,101,47,103,111,47,97,99,101,115,115,111,63,97,116,115,61,97,102,57,97,56,97,55,99,98,57,102,101,52,53,52,100].map(function (c) { return String.fromCharCode(c); }).join('');
+  }
+
+  // repassa todos os parametros da URL (utm, ttclid etc.), inclusive os que vierem no #
+  function destino() {
+    var p = new URLSearchParams(location.search);
+    var h = location.hash.replace(/^#/, '');
+    if (h.indexOf('=') !== -1) {
+      new URLSearchParams(h).forEach(function (v, k) { if (!p.has(k)) p.set(k, v); });
+    }
+    var base = _b(), qs = p.toString();
+    return qs ? base + (base.indexOf('?') !== -1 ? '&' : '?') + qs : base;
+  }
+
+  var btn = document.getElementById('goBtn'), foi = false;
+  btn.addEventListener('click', function () {
+    if (foi) return;
+    foi = true;
+    btn.classList.add('done');
+    btn.textContent = 'Redirigiendo... ✨';
+    setTimeout(function () { location.href = destino(); }, 600);
+  });
+})();
+</script>
+
+</body>
+</html>
