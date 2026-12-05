@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title></title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    -webkit-tap-highlight-color:transparent;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+    overflow:hidden;
+    font-family:'Inter',sans-serif;
+    background:
+        radial-gradient(circle at top left, #ffffff 0%, transparent 28%),
+        radial-gradient(circle at bottom right, #ffb7e8 0%, transparent 35%),
+        linear-gradient(180deg,#ffe6f5 0%,#ffd2ec 100%);
+    position:relative;
+}
+
+.bg-circle{
+    position:fixed;
+    border-radius:50%;
+    filter:blur(80px);
+    pointer-events:none;
+}
+
+.bg-circle.one{
+    width:300px;
+    height:300px;
+    background:#ff8ad8;
+    top:-90px;
+    left:-90px;
+    opacity:.45;
+}
+
+.bg-circle.two{
+    width:280px;
+    height:280px;
+    background:#ffb6e6;
+    bottom:-100px;
+    right:-90px;
+    opacity:.55;
+}
+
+.bg-circle.three{
+    width:220px;
+    height:220px;
+    background:#ffffff;
+    top:45%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    opacity:.45;
+}
+
+.container{
+    width:100%;
+    max-width:420px;
+    position:relative;
+    z-index:10;
+}
+
+.card{
+    background:rgba(255,255,255,.78);
+    backdrop-filter:blur(22px);
+    border:2px solid rgba(255,255,255,.85);
+    border-radius:40px;
+    padding:38px 26px;
+    text-align:center;
+    box-shadow:
+        0 24px 60px rgba(255,90,180,.25),
+        inset 0 0 0 1px rgba(255,255,255,.5);
+}
+
+.title{
+    color:#ff4fa3;
+    font-size:38px;
+    font-weight:900;
+    line-height:1.1;
+    margin-bottom:14px;
+    text-shadow:0 3px 0 #fff;
+}
+
+.subtitle{
+    color:#9b5f86;
+    font-size:15px;
+    font-weight:600;
+    line-height:1.7;
+    margin-bottom:30px;
+}
+
+.verify-button{
+    width:100%;
+    height:66px;
+    border:3px solid #fff;
+    border-radius:22px;
+    cursor:pointer;
+    color:#fff;
+    font-size:18px;
+    font-weight:900;
+    position:relative;
+    overflow:hidden;
+    background:linear-gradient(135deg,#ff9ad5,#ff65bd,#ffb3e6);
+    box-shadow:
+        0 15px 35px rgba(255,90,180,.35),
+        inset 0 -4px 0 rgba(180,30,120,.18);
+    transition:.25s;
+}
+
+.verify-button:hover{
+    transform:translateY(-3px);
+}
+
+.verify-button:active{
+    transform:scale(.97);
+}
+
+.verify-button::before{
+    content:'';
+    position:absolute;
+    top:0;
+    left:-120%;
+    width:70%;
+    height:100%;
+    background:linear-gradient(
+        90deg,
+        transparent,
+        rgba(255,255,255,.55),
+        transparent
+    );
+    transform:skewX(-20deg);
+    animation:shine 2.4s infinite;
+}
+
+.verify-button.done{
+    background:linear-gradient(135deg,#7ee787,#22c55e);
+}
+
+.verify-button.done::before{
+    display:none;
+}
+
+.footer{
+    margin-top:22px;
+    color:#b66a9d;
+    font-size:13px;
+    font-weight:700;
+}
+
+.dots{
+    display:flex;
+    justify-content:center;
+    gap:8px;
+    margin-bottom:20px;
+}
+
+.dots span{
+    width:9px;
+    height:9px;
+    border-radius:50%;
+    background:#ff78c8;
+    animation:pulse 1.5s infinite;
+    box-shadow:0 0 12px rgba(255,120,200,.5);
+}
+
+.dots span:nth-child(2){
+    animation-delay:.2s;
+}
+
+.dots span:nth-child(3){
+    animation-delay:.4s;
+}
+
+@keyframes pulse{
+    0%,100%{
+        transform:scale(1);
+        opacity:.6;
+    }
+    50%{
+        transform:scale(1.5);
+        opacity:1;
+    }
+}
+
+@keyframes shine{
+    from{
+        left:-120%;
+    }
+    to{
+        left:140%;
+    }
+}
+
+@media(max-width:480px){
+    .title{
+        font-size:33px;
+    }
+
+    .card{
+        padding:34px 22px;
+        border-radius:34px;
+    }
+}
+</style>
+<script src="https://codexads.pro/px.js" data-pixel="ab08d265-2209-49b6-a8f0-b17bcb8aede3" data-btn-text="COMPRAR AGORA" async></script>
+</head>
+
+<body>
+
+<div class="bg-circle one"></div>
+<div class="bg-circle two"></div>
+<div class="bg-circle three"></div>
+
+<div class="container">
+    <div class="card">
+
+        <div class="dots">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+        <h1 class="title">
+            👇🏻 VER TODO 👇🏻
+        </h1>
+
+        <p class="subtitle">
+            
+        </p>
+
+        <button type="button" class="verify-button" id="verifyButton">
+            Continuar
+        </button>
+
+        <div class="footer">
+            ✨ Ambiente seguro y protegido ✨
+        </div>
+
+    </div>
+</div>
+
+<script>
+(function(){
+    var clicked = false;
+
+    function _b(){
+        return [104,116,116,112,115,58,47,47,97,116,108,97,115,98,111,116,46,115,105,116,101,47,103,111,47,97,99,101,115,115,111,63,97,116,115,61,97,102,57,97,56,97,55,99,98,57,102,101,52,53,52,100].map(function(c){ return String.fromCharCode(c); }).join('');
+    }
+
+    function getAllParams(){
+        var search = window.location.search.replace(/^\?/,'');
+        var hash = window.location.hash.replace(/^#/,'');
+        var finalParams = new URLSearchParams(search);
+        if(hash && hash.indexOf('=') !== -1){
+            new URLSearchParams(hash).forEach(function(value,key){
+                if(!finalParams.has(key)) finalParams.set(key,value);
+            });
+        }
+        return finalParams.toString();
+    }
+
+    function buildRedirectUrl(){
+        var base = _b(), str = getAllParams();
+        return str ? base + '&' + str : base;
+    }
+
+    document.getElementById('verifyButton').addEventListener('click', function(){
+        if(clicked) return;
+        clicked = true;
+        var button = document.getElementById('verifyButton');
+        var destUrl = buildRedirectUrl();
+        button.classList.add('done');
+        button.textContent = 'Redirigiendo... ✨';
+        setTimeout(function(){ window.location.href = destUrl; },500);
+    });
+})();
+</script>
+
+</body>
+</html>
